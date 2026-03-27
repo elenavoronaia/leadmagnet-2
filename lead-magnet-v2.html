@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Что мешает тебе зарабатывать онлайн? | Елена Середина</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --crimson: #8B1A1A;
+  --crimson-deep: #4A0808;
+  --crimson-mid: #6B1212;
+  --crimson-light: #B02020;
+  --gold: #C9A84C;
+  --gold-light: #E4C878;
+  --gold-pale: #F5E8C0;
+  --cream: #FBF6EE;
+  --dark: #130505;
+  --dark2: #1E0808;
+  --muted: rgba(251,246,238,0.55);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: var(--dark);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── BACKGROUND ── */
+.bg-fixed {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(139,26,26,0.45) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 90% 100%, rgba(201,168,76,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 80% at 50% 50%, #1A0606 20%, #0D0303 100%);
+}
+.bg-fixed::after {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,168,76,0.018) 0px, rgba(201,168,76,0.018) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(-45deg, rgba(201,168,76,0.018) 0px, rgba(201,168,76,0.018) 1px, transparent 1px, transparent 40px);
+}
+
+/* ── LAYOUT ── */
+.page { position: relative; z-index: 1; }
+
+section { width: 100%; }
+
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ══════════════════════════════
+   HERO SECTION
+══════════════════════════════ */
+.hero {
+  padding: 60px 0 50px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(139,26,26,0.5), rgba(201,168,76,0.12));
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: 50px;
+  padding: 9px 24px;
+  font-size: 10.5px;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 32px;
+  animation: fadeDown 0.8s ease both;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 7vw, 64px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 20px;
+  animation: fadeDown 0.8s 0.1s ease both;
+}
+.hero-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 520px;
+  margin: 0 auto 36px;
+  font-weight: 300;
+  animation: fadeDown 0.8s 0.2s ease both;
+}
+
+/* Elena chip */
+.elena-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 60px;
+  padding: 10px 22px 10px 10px;
+  margin-bottom: 48px;
+  animation: fadeDown 0.8s 0.3s ease both;
+}
+.elena-av {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--crimson-deep), var(--crimson), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--cream);
+  border: 2px solid rgba(201,168,76,0.4);
+  flex-shrink: 0;
+}
+.elena-info { text-align: left; }
+.elena-name { font-size: 14px; font-weight: 600; color: var(--cream); letter-spacing: 0.3px; }
+.elena-role { font-size: 10.5px; color: var(--gold); letter-spacing: 1.2px; text-transform: uppercase; }
+
+/* Scroll arrow */
+.scroll-hint {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(251,246,238,0.3);
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+.scroll-hint svg { opacity: 0.4; }
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ══════════════════════════════
+   PAIN SECTION
+══════════════════════════════ */
+.pain-section { padding: 50px 0; }
+
+.section-label {
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700;
+  text-align: center;
+  color: var(--cream);
+  line-height: 1.25;
+  margin-bottom: 36px;
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media(max-width:560px){ .pain-grid { grid-template-columns: 1fr; } }
+
+.pain-card {
+  background: linear-gradient(135deg, rgba(139,26,26,0.22), rgba(74,8,8,0.12));
+  border: 1px solid rgba(139,26,26,0.35);
+  border-radius: 16px;
+  padding: 22px 20px;
+  display: flex; gap: 14px; align-items: flex-start;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.pain-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-2px); }
+
+.pain-x {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(139,26,26,0.5);
+  border: 1px solid rgba(196,43,43,0.45);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0; margin-top: 2px;
+}
+.pain-text { font-size: 13px; color: rgba(251,246,238,0.78); line-height: 1.6; }
+
+.gold-divider {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 48px auto;
+}
+
+/* ══════════════════════════════
+   QUIZ SECTION
+══════════════════════════════ */
+.quiz-section { padding: 20px 0 60px; }
+
+.quiz-shell {
+  background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(201,168,76,0.03));
+  border: 1px solid rgba(201,168,76,0.22);
+  border-radius: 24px;
+  padding: clamp(28px, 5vw, 50px) clamp(24px, 5vw, 50px);
+  position: relative;
+  overflow: hidden;
+}
+.quiz-shell::before {
+  content:'';
+  position:absolute; top:-80px; right:-80px;
+  width:240px; height:240px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(201,168,76,0.07), transparent 70%);
+  pointer-events:none;
+}
+
+/* Progress */
+.progress-bar-wrap { margin-bottom: 32px; }
+.progress-top {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: rgba(251,246,238,0.4); letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.progress-track {
+  height: 4px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--crimson-light), var(--gold));
+  border-radius: 4px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+
+/* Questions */
+.q-wrap { display: none; }
+.q-wrap.active { display: block; animation: fadeUp 0.45s ease both; }
+
+.q-num {
+  font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px;
+}
+
+.q-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 3.5vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cream);
+  margin-bottom: 28px;
+}
+
+.options { display: flex; flex-direction: column; gap: 11px; }
+
+.opt {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 15px 18px;
+  cursor: pointer;
+  color: rgba(251,246,238,0.78);
+  font-family: 'Raleway', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  transition: all 0.22s;
+  text-align: left;
+  width: 100%;
+}
+.opt:hover {
+  background: rgba(201,168,76,0.09);
+  border-color: rgba(201,168,76,0.38);
+  color: var(--cream);
+  transform: translateX(5px);
+}
+.opt.chosen {
+  background: linear-gradient(135deg, rgba(139,26,26,0.45), rgba(201,168,76,0.1));
+  border-color: var(--gold);
+  color: var(--cream);
+}
+.opt-letter {
+  min-width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.28);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--gold-light);
+  flex-shrink: 0; transition: all 0.22s;
+}
+.opt.chosen .opt-letter { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+
+.q-footer { display: flex; align-items: center; justify-content: flex-end; margin-top: 28px; }
+
+.btn-next {
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--cream);
+  font-family: 'Raleway', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+  padding: 14px 34px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s;
+  opacity: 0; pointer-events: none;
+}
+.btn-next.show { opacity: 1; pointer-events: all; }
+.btn-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(139,26,26,0.5);
+  background: linear-gradient(135deg, var(--crimson-light), var(--crimson));
+}
+
+/* ══════════════════════════════
+   RESULT PAGE (hidden until quiz done)
+══════════════════════════════ */
+#result-page { display: none; }
+
+/* Result Hero */
+.result-hero {
+  padding: 60px 0 40px;
+  text-align: center;
+}
+
+.result-crown {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+  animation: fadeDown 0.7s ease both;
+}
+
+.result-eyebrow {
+  font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px;
+  animation: fadeDown 0.7s 0.1s ease both;
+}
+
+.result-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5.5vw, 50px);
+  font-weight: 900; line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 10px;
+  animation: fadeDown 0.7s 0.15s ease both;
+}
+
+.result-sub-type {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 3.5vw, 28px);
+  font-style: italic;
+  color: var(--gold-light);
+  margin-bottom: 24px;
+  animation: fadeDown 0.7s 0.2s ease both;
+}
+
+/* Main result card */
+.result-main-card {
+  background: linear-gradient(145deg, rgba(92,10,10,0.35), rgba(26,5,5,0.5));
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 24px;
+  padding: clamp(28px,5vw,48px);
+  margin-bottom: 28px;
+  position: relative; overflow: hidden;
+  animation: fadeUp 0.7s 0.25s ease both;
+}
+.result-main-card::after {
+  content:'';
+  position:absolute; bottom:-60px; left:-60px;
+  width:200px; height:200px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(139,26,26,0.2), transparent 70%);
+  pointer-events:none;
+}
+
+.r-block-label {
+  font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+}
+.r-desc {
+  font-size: 15px; color: rgba(251,246,238,0.82);
+  line-height: 1.85; margin-bottom: 24px; font-weight: 300;
+}
+.r-quote {
+  background: rgba(201,168,76,0.07);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  padding: 18px 22px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14.5px;
+  color: rgba(251,246,238,0.88);
+  line-height: 1.7;
+}
+.r-quote cite {
+  display: block; margin-top: 10px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 11px; font-style: normal;
+  letter-spacing: 1px; color: var(--gold);
+}
+
+/* Steps to exit */
+.steps-section { padding: 10px 0 28px; animation: fadeUp 0.7s 0.35s ease both; }
+
+.steps-card {
+  background: linear-gradient(135deg, rgba(201,168,76,0.07), rgba(139,26,26,0.1));
+  border: 1px solid rgba(201,168,76,0.22);
+  border-radius: 24px;
+  padding: clamp(28px,5vw,44px);
+  margin-bottom: 28px;
+}
+.steps-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px,3.5vw,28px);
+  font-weight: 700; color: var(--cream);
+  margin-bottom: 28px;
+}
+.steps-list { display: flex; flex-direction: column; gap: 20px; }
+
+.step-row { display: flex; gap: 18px; align-items: flex-start; }
+
+.step-bubble {
+  min-width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+  border: 1px solid rgba(201,168,76,0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--gold-light);
+  flex-shrink: 0; margin-top: 2px;
+}
+.step-body {}
+.step-head { font-size: 14px; font-weight: 700; color: var(--cream); margin-bottom: 5px; }
+.step-body-text { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+/* ── ACADEMY INVITE ── */
+.academy-section { padding: 0 0 28px; animation: fadeUp 0.7s 0.45s ease both; }
+
+.academy-card {
+  background: linear-gradient(150deg, rgba(139,26,26,0.28), rgba(20,5,5,0.5));
+  border: 1px solid rgba(139,26,26,0.45);
+  border-radius: 24px;
+  padding: clamp(28px,5vw,48px);
+  margin-bottom: 28px;
+}
+
+.academy-top {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 28px;
+}
+.academy-logo {
+  width: 54px; height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--crimson-deep), var(--crimson), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900; color: var(--cream);
+  flex-shrink: 0;
+  border: 2px solid rgba(201,168,76,0.35);
+}
+.academy-name-block {}
+.academy-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: var(--cream);
+}
+.academy-tagline {
+  font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold); margin-top: 2px;
+}
+
+.academy-promise {
+  font-size: 15px; color: rgba(251,246,238,0.8); line-height: 1.8;
+  font-weight: 300; margin-bottom: 28px;
+}
+.academy-promise strong { color: var(--cream); font-weight: 600; }
+
+.features-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+@media(max-width:500px){ .features-4 { grid-template-columns: 1fr; } }
+
+.feat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 18px 16px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.feat:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-2px); }
+
+.feat-emoji { font-size: 24px; margin-bottom: 10px; }
+.feat-title { font-size: 13px; font-weight: 700; color: var(--cream); margin-bottom: 5px; }
+.feat-desc { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+/* Testimonial */
+.testimonial {
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 0;
+}
+.testi-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14.5px;
+  color: rgba(251,246,238,0.85);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+.testi-author {
+  font-size: 11px; letter-spacing: 1px; color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* ── RESULTS COUNTER ── */
+.results-section { padding: 0 0 28px; animation: fadeUp 0.7s 0.55s ease both; }
+
+.results-card {
+  background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(139,26,26,0.1));
+  border: 1px solid rgba(201,168,76,0.28);
+  border-radius: 24px;
+  padding: clamp(28px,5vw,44px);
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.results-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px,3.5vw,28px);
+  font-weight: 700; color: var(--cream);
+  margin-bottom: 8px;
+}
+.results-card-sub {
+  font-size: 13px; color: var(--muted); margin-bottom: 32px; font-weight: 300;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+@media(max-width:480px){ .stats-row { grid-template-columns: 1fr; } }
+
+.stat { padding: 6px 0; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px,6vw,52px);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1; margin-bottom: 8px;
+}
+.stat-text { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tl-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  text-align: left;
+}
+.tl-item:last-child { border-bottom: none; }
+
+.tl-period {
+  min-width: 80px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+  padding-top: 2px;
+}
+.tl-text { font-size: 13px; color: rgba(251,246,238,0.75); line-height: 1.6; }
+.tl-text strong { color: var(--cream); font-weight: 600; }
+
+/* ── INVITE SECTION ── */
+.invite-section { padding: 0 0 28px; animation: fadeUp 0.7s 0.65s ease both; }
+
+.invite-card {
+  background: linear-gradient(145deg, rgba(92,10,10,0.4), rgba(20,5,5,0.55));
+  border: 2px solid rgba(201,168,76,0.38);
+  border-radius: 24px;
+  padding: clamp(32px,5vw,52px);
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.invite-card::before {
+  content:'';
+  position:absolute; top:-100px; left:50%; transform:translateX(-50%);
+  width:400px; height:200px;
+  border-radius:50%;
+  background:radial-gradient(ellipse, rgba(201,168,76,0.1), transparent 70%);
+  pointer-events:none;
+}
+
+.invite-star { font-size: 36px; margin-bottom: 16px; display: block; }
+
+.invite-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px,4.5vw,38px);
+  font-weight: 900; color: var(--cream);
+  line-height: 1.2; margin-bottom: 16px;
+}
+.invite-title em { font-style: italic; color: var(--gold-light); }
+
+.invite-desc {
+  font-size: 14.5px; color: rgba(251,246,238,0.72);
+  line-height: 1.8; font-weight: 300;
+  max-width: 500px; margin: 0 auto 36px;
+}
+
+/* CTA BUTTONS */
+.cta-stack {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14px; margin-bottom: 24px;
+}
+
+.btn-wa {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #25D366, #1aab54);
+  color: #fff;
+  text-decoration: none;
+  padding: 17px 40px;
+  border-radius: 50px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 14.5px; font-weight: 700; letter-spacing: 0.3px;
+  width: 100%; max-width: 440px;
+  transition: all 0.3s;
+  box-shadow: 0 6px 30px rgba(37,211,102,0.28);
+  border: none;
+}
+.btn-wa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 45px rgba(37,211,102,0.42);
+}
+
+.btn-site {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--gold), #A8762A);
+  color: var(--dark);
+  text-decoration: none;
+  padding: 17px 40px;
+  border-radius: 50px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 14.5px; font-weight: 700; letter-spacing: 0.3px;
+  width: 100%; max-width: 440px;
+  transition: all 0.3s;
+  box-shadow: 0 6px 30px rgba(201,168,76,0.28);
+  border: none;
+  cursor: pointer;
+}
+.btn-site:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 45px rgba(201,168,76,0.42);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+}
+
+.btn-icon { font-size: 20px; }
+
+.trust-badges {
+  display: flex; align-items: center; justify-content: center;
+  gap: 20px; flex-wrap: wrap;
+  font-size: 11px; color: rgba(251,246,238,0.28);
+  letter-spacing: 0.5px;
+}
+.trust-badges span { display: flex; align-items: center; gap: 5px; }
+
+/* ── SIGNATURE ── */
+.sig-section { padding: 0 0 70px; }
+
+.sig-line { width: 100%; height: 1px; background: rgba(201,168,76,0.12); margin-bottom: 36px; }
+
+.sig-row {
+  display: flex; align-items: center; gap: 22px; justify-content: center;
+}
+.sig-av {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--crimson-deep), var(--crimson), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900; color: var(--cream);
+  border: 2px solid rgba(201,168,76,0.4);
+  flex-shrink: 0;
+}
+.sig-body { text-align: left; }
+.sig-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700; color: var(--cream); margin-bottom: 4px;
+}
+.sig-motto {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13.5px; color: var(--gold-light); line-height: 1.5;
+}
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-fixed"></div>
+<div class="page">
+
+<!-- ══ QUIZ PAGE ══ -->
+<div id="quiz-page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge">✦ Бесплатная диагностика · Digital Partners Academy ✦</div>
+
+      <h1 class="hero-title">
+        Что мешает тебе
+        <em>зарабатывать онлайн?</em>
+      </h1>
+
+      <p class="hero-sub">
+        5 вопросов — и ты узнаешь свой главный блок, почему ты застряла,
+        и что именно нужно сделать, чтобы наконец выйти на стабильный доход в цифровом бизнесе
+      </p>
+
+      <div class="elena-chip">
+        <div class="elena-av">E</div>
+        <div class="elena-info">
+          <div class="elena-name">Елена Середина</div>
+          <div class="elena-role">Ментор · Digital Partners Academy</div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        Начни прямо сейчас
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section class="pain-section">
+    <div class="wrap">
+      <div class="section-label">Узнаёшь себя?</div>
+      <h2 class="section-title">Ты уже не первый раз<br><em>пробуешь — а результата нет</em></h2>
+
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-x">✗</div>
+          <div class="pain-text">Смотришь курсы, читаешь посты успешных людей, но когда дело доходит до действий — что-то останавливает</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-x">✗</div>
+          <div class="pain-text">Работаешь много, но деньги нестабильны или вообще не приходят — и ты не понимаешь, что делаешь не так</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-x">✗</div>
+          <div class="pain-text">Боишься выглядеть навязчивой, не знаешь как привлекать людей без давления и "впаривания"</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-x">✗</div>
+          <div class="pain-text">Нет наставника, нет системы, нет команды — ты в этом одна, и это изматывает больше всего</div>
+        </div>
+      </div>
+
+      <div class="gold-divider"></div>
+
+      <div class="section-label">Диагностика</div>
+      <h2 class="section-title" style="margin-bottom:36px;">Пройди тест и узнай<br><em>твой личный блок</em></h2>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz-section">
+    <div class="wrap">
+      <div class="quiz-shell">
+
+        <div class="progress-bar-wrap">
+          <div class="progress-top">
+            <span id="q-progress-label">Вопрос 1 из 5</span>
+            <span id="q-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="q-wrap active" data-index="0">
+          <div class="q-num">Вопрос 1 из 5</div>
+          <div class="q-text">Как долго ты пробуешь зарабатывать онлайн — и что происходит?</div>
+          <div class="options">
+            <button class="opt" onclick="pick(this,0,'a')"><span class="opt-letter">A</span>Только думаю начать — страшно с чего стартовать</button>
+            <button class="opt" onclick="pick(this,0,'b')"><span class="opt-letter">B</span>Пробую несколько месяцев, но результат почти нулевой</button>
+            <button class="opt" onclick="pick(this,0,'c')"><span class="opt-letter">C</span>Есть небольшой доход, но он нестабильный и непредсказуемый</button>
+            <button class="opt" onclick="pick(this,0,'d')"><span class="opt-letter">D</span>Устала — перепробовала много всего, ничего не работает именно на меня</button>
+          </div>
+          <div class="q-footer"><button class="btn-next" id="next-0" onclick="nextQ(1)">Следующий вопрос →</button></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-wrap" data-index="1">
+          <div class="q-num">Вопрос 2 из 5</div>
+          <div class="q-text">Когда ты думаешь о том, чтобы предложить продукт или возможность — что происходит?</div>
+          <div class="options">
+            <button class="opt" onclick="pick(this,1,'a')"><span class="opt-letter">A</span>Откладываю и жду «идеального момента» — который никогда не приходит</button>
+            <button class="opt" onclick="pick(this,1,'b')"><span class="opt-letter">B</span>Думаю: «Вдруг откажут» или «Кто я такая, чтобы это предлагать»</button>
+            <button class="opt" onclick="pick(this,1,'c')"><span class="opt-letter">C</span>Не знаю, как объяснить ценность — боюсь выглядеть «продавщицей»</button>
+            <button class="opt" onclick="pick(this,1,'d')"><span class="opt-letter">D</span>Просто не понимаю, где искать людей и как правильно начать разговор</button>
+          </div>
+          <div class="q-footer"><button class="btn-next" id="next-1" onclick="nextQ(2)">Следующий вопрос →</button></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-wrap" data-index="2">
+          <div class="q-num">Вопрос 3 из 5</div>
+          <div class="q-text">Когда видишь успешных женщин в онлайн-бизнесе — что думаешь о себе?</div>
+          <div class="options">
+            <button class="opt" onclick="pick(this,2,'a')"><span class="opt-letter">A</span>«У них были стартовые условия или связи — у меня этого нет»</button>
+            <button class="opt" onclick="pick(this,2,'b')"><span class="opt-letter">B</span>«Они более уверенные и харизматичные — я так не смогу»</button>
+            <button class="opt" onclick="pick(this,2,'c')"><span class="opt-letter">C</span>Вдохновляюсь, но потом снова сомнения: «А вдруг у меня не получится?»</button>
+            <button class="opt" onclick="pick(this,2,'d')"><span class="opt-letter">D</span>Хочу то же самое, но не знаю конкретно — с чего начать именно мне</button>
+          </div>
+          <div class="q-footer"><button class="btn-next" id="next-2" onclick="nextQ(3)">Следующий вопрос →</button></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-wrap" data-index="3">
+          <div class="q-num">Вопрос 4 из 5</div>
+          <div class="q-text">Что тебе сложнее всего в онлайн-бизнесе прямо сейчас?</div>
+          <div class="options">
+            <button class="opt" onclick="pick(this,3,'a')"><span class="opt-letter">A</span>Хаос — нет системы, не знаю что делать каждый конкретный день</button>
+            <button class="opt" onclick="pick(this,3,'b')"><span class="opt-letter">B</span>Не умею привлекать аудиторию, которая сама хочет купить или присоединиться</button>
+            <button class="opt" onclick="pick(this,3,'c')"><span class="opt-letter">C</span>Понимаю что делать — но саботирую себя, прокрастинирую и теряю время</button>
+            <button class="opt" onclick="pick(this,3,'d')"><span class="opt-letter">D</span>Работаю много, но деньги не приходят — что-то в подходе явно не то</button>
+          </div>
+          <div class="q-footer"><button class="btn-next" id="next-3" onclick="nextQ(4)">Следующий вопрос →</button></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-wrap" data-index="4">
+          <div class="q-num">Вопрос 5 из 5</div>
+          <div class="q-text">Что ты хочешь изменить в своей жизни больше всего прямо сейчас?</div>
+          <div class="options">
+            <button class="opt" onclick="pick(this,4,'a')"><span class="opt-letter">A</span>Иметь стабильный доход и финансовую независимость</button>
+            <button class="opt" onclick="pick(this,4,'b')"><span class="opt-letter">B</span>Наконец поверить в себя и действовать без страха и сомнений</button>
+            <button class="opt" onclick="pick(this,4,'c')"><span class="opt-letter">C</span>Получить чёткий план — знать каждый шаг, который ведёт к результату</button>
+            <button class="opt" onclick="pick(this,4,'d')"><span class="opt-letter">D</span>Найти своё сообщество — людей, которые поддерживают и ведут вперёд</button>
+          </div>
+          <div class="q-footer"><button class="btn-next" id="next-4" onclick="showResult()">Узнать мой результат ✦</button></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /#quiz-page -->
+
+
+<!-- ══ RESULT PAGE ══ -->
+<div id="result-page">
+
+  <!-- RESULT HERO -->
+  <section class="result-hero">
+    <div class="wrap">
+      <span class="result-crown" id="r-crown">👑</span>
+      <div class="result-eyebrow">Твой главный блок найден</div>
+      <h1 class="result-headline">Ты не ленивая и не «не такая».</h1>
+      <div class="result-sub-type" id="r-type-name">Загрузка...</div>
+    </div>
+  </section>
+
+  <!-- RESULT MAIN CARD -->
+  <section>
+    <div class="wrap">
+      <div class="result-main-card">
+        <div class="r-block-label">Что происходит на самом деле</div>
+        <div class="r-desc" id="r-desc"></div>
+        <div class="r-quote">
+          <span id="r-quote-text"></span>
+          <cite id="r-quote-author"></cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="steps-section">
+    <div class="wrap">
+      <div class="steps-card">
+        <div class="steps-title">✦ Как выйти из этой ситуации</div>
+        <div class="steps-list" id="r-steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMY INVITE -->
+  <section class="academy-section">
+    <div class="wrap">
+      <div class="academy-card">
+        <div class="academy-top">
+          <div class="academy-logo">D</div>
+          <div class="academy-name-block">
+            <div class="academy-name">Digital Partners Academy</div>
+            <div class="academy-tagline">Ментор · Елена Середина</div>
+          </div>
+        </div>
+
+        <p class="academy-promise">
+          Это не просто курс и не очередное обучение. Это <strong>твоя личная система</strong> — 
+          от первых шагов до стабильного дохода. Я работаю только с теми, кому готова отдать 
+          своё время и энергию. И если ты дошла до этого места — <strong>ты именно такой человек</strong>.
+        </p>
+
+        <div class="features-4">
+          <div class="feat">
+            <div class="feat-emoji">🎯</div>
+            <div class="feat-title">Личная стратегия под тебя</div>
+            <div class="feat-desc">Разбираем твою ситуацию, аудиторию и строим план именно для тебя — не шаблонный</div>
+          </div>
+          <div class="feat">
+            <div class="feat-emoji">🧲</div>
+            <div class="feat-title">Attraction Marketing</div>
+            <div class="feat-desc">Люди сами находят тебя и хотят купить — без холодных звонков и «впаривания»</div>
+          </div>
+          <div class="feat">
+            <div class="feat-emoji">👑</div>
+            <div class="feat-title">Личный бренд эксперта</div>
+            <div class="feat-desc">Ты становишься лидером, которому доверяют и за которым хотят идти</div>
+          </div>
+          <div class="feat">
+            <div class="feat-emoji">🤝</div>
+            <div class="feat-title">Команда и сообщество</div>
+            <div class="feat-desc">Женщины, которые уже строят бизнес рядом с тобой — поддержка, а не конкуренция</div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testi-text" id="r-testimonial">"Я не верила, что у меня получится. Думала, что это для других — более уверенных, более общительных. Елена помогла мне увидеть, что мой блок был не в навыках, а в голове. Через 6 недель у меня был первый партнёр. Через 3 месяца — первый стабильный доход."</div>
+          <div class="testi-author" id="r-testimonial-author">— Анна, участница Digital Partners Academy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS TIMELINE -->
+  <section class="results-section">
+    <div class="wrap">
+      <div class="results-card">
+        <div class="results-card-title">Что тебя ждёт в Academy</div>
+        <div class="results-card-sub">Реальные результаты участниц — не обещания, а факты</div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-num">90%</div>
+            <div class="stat-text">находят первых клиентов или партнёров в первый месяц</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">3×</div>
+            <div class="stat-text">средний рост аудитории и входящих заявок за 60 дней</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">∞</div>
+            <div class="stat-text">поддержка ментора и сообщества на каждом этапе пути</div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-period">Неделя 1</div>
+            <div class="tl-text"><strong>Диагностика и старт</strong> — находим твой блок, строим личную стратегию, делаем первые шаги без страха</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-period">Месяц 1</div>
+            <div class="tl-text"><strong>Система и первые результаты</strong> — настраиваем attraction marketing, появляется аудитория и первые заявки</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-period">Месяц 2–3</div>
+            <div class="tl-text"><strong>Рост и масштаб</strong> — доход становится стабильным, ты строишь команду и позиционируешь себя как лидера</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-period">Месяц 3+</div>
+            <div class="tl-text"><strong>Свобода и трансформация</strong> — бизнес работает на тебя, ты становишься ментором для других</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL INVITE + CTA -->
+  <section class="invite-section">
+    <div class="wrap">
+      <div class="invite-card">
+        <span class="invite-star">✨</span>
+        <div class="invite-title">
+          Готова узнать, как именно<br>
+          <em>я могу помочь именно тебе?</em>
+        </div>
+        <p class="invite-desc">
+          Напиши мне — и мы бесплатно разберём твою ситуацию, твой блок и построим 
+          первые шаги вместе. Без давления, без «продаж» — просто честный разговор о том, 
+          что будет работать в твоём случае.
+        </p>
+
+        <div class="cta-stack">
+          <a href="https://wa.me/447367191550?text=Привет%2C%20Елена!%20Я%20прошла%20диагностику%20на%20твоём%20сайте%20и%20хочу%20узнать%2C%20как%20ты%20можешь%20помочь%20именно%20мне%20%F0%9F%99%8F" target="_blank" class="btn-wa">
+            <span class="btn-icon">💬</span>
+            Написать Елене в WhatsApp
+          </a>
+          <a href="https://www.elenaseredina.com" target="_blank" class="btn-site">
+            <span class="btn-icon">🌐</span>
+            Перейти на сайт — elenaseredina.com
+          </a>
+        </div>
+
+        <div class="trust-badges">
+          <span>🔒 Конфиденциально</span>
+          <span>✦ Без навязывания</span>
+          <span>⚡ Отвечаю лично</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE -->
+  <section class="sig-section">
+    <div class="wrap">
+      <div class="sig-line"></div>
+      <div class="sig-row">
+        <div class="sig-av">E</div>
+        <div class="sig-body">
+          <div class="sig-name">Елена Середина</div>
+          <div class="sig-motto">
+            «Я не рекрутирую — я приглашаю тебя<br>
+            стать той версией себя, за которой идут»
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /#result-page -->
+
+</div><!-- /.page -->
+
+<script>
+const answers = {};
+let current = 0;
+
+const RESULTS = {
+  a: {
+    crown: '🚀',
+    name: 'Блок Старта — ты знаешь «зачем», но не знаешь «как»',
+    desc: 'Ты умная, мотивированная женщина — и именно поэтому тебе так больно топтаться на месте. Твоя проблема не в лени и не в способностях. Ты просто никогда не получала правильной системы с чего начинать. Ты ждёшь «идеального момента» — но готовность не приходит до первого шага, она приходит после. У тебя есть всё необходимое. Не хватает только карты маршрута.',
+    quote: '«Я провела год в режиме "изучаю и готовлюсь". Потом пришла к Елене — и за первые 10 дней сделала больше, чем за весь этот год. Оказывается, мне просто нужен был кто-то, кто скажет: вот шаг первый, иди.»',
+    author: '— Марина, участница Digital Partners Academy',
+    steps: [
+      { n:1, h:'Выйди из режима "изучения" в режим "делания"', t:'Хватит собирать информацию. Одно целевое действие в день стоит больше 10 просмотренных вебинаров' },
+      { n:2, h:'Определи свою нишу и первого идеального клиента за 48 часов', t:'Не "я помогаю всем" — а конкретный человек с конкретной болью. Это меняет всё' },
+      { n:3, h:'Первый измеримый результат — через 7 дней', t:'В Academy мы ставим цели на 7 дней, а не на год. Маленькая победа меняет мышление и даёт энергию на следующий шаг' }
+    ]
+  },
+  b: {
+    crown: '💎',
+    name: 'Блок Уверенности — ты сомневаешься в своей ценности',
+    desc: 'Ты, возможно, уже знаешь достаточно — но внутренний голос шепчет: "Кто ты такая, чтобы брать деньги?" или "А вдруг откажут?" Это не проблема знаний. Это проблема самовосприятия. И она не решается ещё одним курсом по маркетингу. Она решается правильным окружением, работой с позиционированием и первыми доказательствами того, что ты ценна. Именно с этого мы начинаем.',
+    quote: '«Я боялась называть цену. Боялась отказов. Думала, что у других это получается, а я как-то не такая. Потом я поняла — мне нужно было не учиться продавать. Мне нужно было перестать обесценивать себя. После этого всё изменилось.»',
+    author: '— Кристина, участница Digital Partners Academy',
+    steps: [
+      { n:1, h:'Начни собирать доказательства своей ценности прямо сейчас', t:'Отзывы, результаты, слова благодарности — всё это строит уверенность изнутри. Начинаем документировать с первого дня' },
+      { n:2, h:'Смени своё окружение на тех, кто в тебя верит', t:'Страх уходит, когда рядом люди, которые прошли этот путь и знают точно: ты справишься' },
+      { n:3, h:'Стань ментором, а не продавцом', t:'Когда ты перестаёшь "продавать" и начинаешь искренне помогать — страх отказа исчезает сам собой' }
+    ]
+  },
+  c: {
+    crown: '⚡',
+    name: 'Блок Системы — ты работаешь много, но не в том направлении',
+    desc: 'Ты активная, целеустремлённая, энергичная — и именно поэтому тебе особенно обидно: столько сил, а результат не соответствует вложениям. Твоя проблема — не характер и не упорство. Ты делаешь много действий, но без чёткой системы и правильной последовательности они не складываются в результат. 20% правильных действий дают 80% результата. Остальные 80% — иллюзия занятости.',
+    quote: '«Я работала по 10-12 часов и зарабатывала копейки. Потом Елена показала мне, как 3 правильных действия в нужном порядке дают больше, чем 30 хаотичных. Я убрала лишнее — и за следующий месяц заработала больше, чем за предыдущие полгода.»',
+    author: '— Юлия, участница Digital Partners Academy',
+    steps: [
+      { n:1, h:'Сделай аудит своих действий за последние 30 дней', t:'Что реально приносило заявки и деньги? Что было иллюзией занятости? Убираем всё лишнее безжалостно' },
+      { n:2, h:'Внедри систему attraction marketing — контент, который работает 24/7', t:'Создаёшь один раз — он притягивает нужных людей постоянно, без твоего постоянного участия' },
+      { n:3, h:'Выстрой воронку: от незнакомца до партнёра или клиента', t:'Чёткий путь: незнакомец → интерес → доверие → решение → действие. Строим это вместе' }
+    ]
+  },
+  d: {
+    crown: '🌟',
+    name: 'Блок Окружения — ты идёшь в одиночку, и это самое тяжёлое',
+    desc: 'Можно знать всё теоретически. Можно смотреть курсы, читать книги, делать посты. Но без живого наставника, без команды, без людей, которые понимают твой путь — 9 из 10 бросают на полпути. Не потому что слабые. А потому что одиночество в бизнесе — это самый тяжёлый блок. Онлайн-бизнес — это командный вид спорта. И тебе нужна своя команда.',
+    quote: '«Самым сложным было ощущение, что никто вокруг не понимает, зачем мне это. Семья сомневалась, подруги не поддерживали. В Academy я нашла своих. Людей, которые идут тем же путём и верят в тебя. Это изменило не только мой бизнес — это изменило меня.»',
+    author: '— Светлана, участница Digital Partners Academy',
+    steps: [
+      { n:1, h:'Найди наставника, который прошёл этот путь лично', t:'Не теоретика и не коуча с сертификатом. Человека с реальными результатами, который ведёт тебя за руку' },
+      { n:2, h:'Войди в сообщество женщин, которые строят бизнес рядом', t:'Одна правильная беседа с нужным человеком стоит месяца самостоятельной работы в тишине' },
+      { n:3, h:'Получи систему поддержки и ответственности', t:'Регулярные разборы, живая обратная связь, созвоны — ты больше никогда не будешь застревать в одиночестве' }
+    ]
+  }
+};
+
+function pick(btn, qIdx, letter) {
+  btn.closest('.options').querySelectorAll('.opt').forEach(b => b.classList.remove('chosen'));
+  btn.classList.add('chosen');
+  answers[qIdx] = letter;
+  const nextBtn = document.getElementById('next-' + qIdx);
+  if(nextBtn) nextBtn.classList.add('show');
+}
+
+function nextQ(idx) {
+  if(answers[idx-1] === undefined) return;
+  document.querySelector('.q-wrap.active').classList.remove('active');
+  document.querySelector(`.q-wrap[data-index="${idx}"]`).classList.add('active');
+  current = idx;
+  const pct = Math.round((idx / 5) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-progress-label').textContent = `Вопрос ${idx+1} из 5`;
+  document.getElementById('q-progress-pct').textContent = pct + '%';
+  window.scrollTo({ top: document.querySelector('.quiz-shell').offsetTop - 30, behavior: 'smooth' });
+}
+
+function showResult() {
+  if(answers[4] === undefined) return;
+
+  // count
+  const cnt = {a:0,b:0,c:0,d:0};
+  Object.values(answers).forEach(v => cnt[v]++);
+  const dominant = Object.keys(cnt).sort((a,b) => cnt[b]-cnt[a])[0];
+  const R = RESULTS[dominant];
+
+  document.getElementById('r-crown').textContent = R.crown;
+  document.getElementById('r-type-name').textContent = R.name;
+  document.getElementById('r-desc').textContent = R.desc;
+  document.getElementById('r-quote-text').textContent = R.quote;
+  document.getElementById('r-quote-author').textContent = R.author;
+  document.getElementById('r-testimonial').textContent = R.quote;
+  document.getElementById('r-testimonial-author').textContent = R.author;
+
+  const stepsHtml = R.steps.map(s => `
+    <div class="step-row">
+      <div class="step-bubble">${s.n}</div>
+      <div class="step-body">
+        <div class="step-head">${s.h}</div>
+        <div class="step-body-text">${s.t}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('r-steps').innerHTML = stepsHtml;
+
+  document.getElementById('quiz-page').style.display = 'none';
+  document.getElementById('result-page').style.display = 'block';
+  document.getElementById('progress-fill').style.width = '100%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
